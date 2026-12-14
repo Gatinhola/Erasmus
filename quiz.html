@@ -11,11 +11,25 @@
  .wrap{border-radius:14px;padding:28px 18px;color:#fff;text-align:center}
  .wrap b{display:block;font-size:1.9rem;margin:8px 0}
  .wrap span{font-size:3.5rem}
+ .conteudo>*{animation:entra .5s ease both}
+ .conteudo>:nth-child(2){animation-delay:.1s}.conteudo>:nth-child(3){animation-delay:.2s}
+ .conteudo>:nth-child(4){animation-delay:.3s}.conteudo>:nth-child(5){animation-delay:.4s}
+ .conteudo>:nth-child(n+6){animation-delay:.5s}
+ .conteudo .botao:hover{transform:translateX(6px)}
+ .emblema-quiz{display:inline-block;animation:flutua 3s ease-in-out infinite}
+ .wrap{animation:revela .9s ease both;background-size:200% 200%}
+ .wrap span{display:inline-block;animation:flutua 2.5s ease-in-out infinite}
+ .conf{position:fixed;top:-30px;pointer-events:none;font-size:1.4rem;animation:cai 3s linear forwards}
+ @keyframes entra{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+ @keyframes flutua{50%{transform:translateY(-8px) rotate(5deg)}}
+ @keyframes revela{from{opacity:0;transform:scale(.6) rotate(-4deg)}70%{transform:scale(1.04)}to{opacity:1;transform:none}}
+ @keyframes cai{to{transform:translateY(110vh) rotate(360deg)}}
+ @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
 </style>
 </head>
 <body>
 <main class="passaporte">
- <header class="capa"><h1>A pausa do professor</h1><p class="subtitulo">5 perguntas, sem respostas erradas</p></header>
+ <header class="capa"><div class="emblema emblema-quiz">☕</div><h1>A pausa do professor</h1><p class="subtitulo">5 perguntas, sem respostas erradas</p></header>
  <section class="conteudo" id="ecra" aria-live="polite"></section>
 </main>
 <script>
@@ -48,6 +62,15 @@ function resultado(){
  const p=perfis[pontos.indexOf(Math.max(...pontos))];
  html(`<div class="wrap" style="background:${p[3]}">O teu 2026 em modo professor<br><span>${p[0]}</span><b>${p[1]}</b>${p[2]}<p>A tua banda sonora: ${p[4]}</p></div>`);
  botao("Abrir a minha recompensa","primario",carta);
+ festa(p[0]);
+}
+function festa(icone){
+ for(let i=0;i<24;i++){
+  const c=document.createElement("i");
+  c.className="conf";c.textContent=[icone,"✨","⭐"][i%3];
+  c.style.left=Math.random()*95+"vw";c.style.animationDelay=Math.random()*1.5+"s";
+  document.body.appendChild(c);setTimeout(()=>c.remove(),4600);
+ }
 }
 function carta(){
  html(`<h2>A minha candidatura</h2>
