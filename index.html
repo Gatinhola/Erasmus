@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Passaporte em Branco — ARG Erasmus</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body class="pagina-inicial">
+  <main class="passaporte">
+    <header class="capa">
+      <div class="emblema" aria-hidden="true">✈</div>
+      <h1>O Passaporte em Branco</h1>
+      <p class="subtitulo">ARG de seleção Erasmus · Português europeu</p>
+    </header>
+
+    <section class="conteudo">
+      <p class="intro">
+        Recebeste um passaporte sem qualquer carimbo e um dossiê deixado por um antigo
+        estudante Erasmus que nunca concluiu a viagem. Para o preencheres, terás de
+        provar que a curiosidade, a capacidade de resolver problemas e a vontade de
+        descobrir o mundo valem mais do que ter experiência prévia de viajar.
+      </p>
+
+      <div class="botoes">
+        <a class="botao primario" href="etapas/etapa1.html">Começar a viagem</a>
+        <button class="botao secundario" id="btn-carta" type="button">Ler a carta completa</button>
+      </div>
+
+      <div class="progresso-inicial" aria-live="polite">
+        <span id="estado-progresso">Progresso: 0 de 9 letras</span>
+        <div class="barra"><div class="barra-preenchida" id="barra-inicial"></div></div>
+        <button class="botao pequeno" id="btn-reiniciar" type="button">Reiniciar progresso</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal da carta -->
+  <div class="modal" id="modal-carta" role="dialog" aria-modal="true" aria-labelledby="titulo-carta" hidden>
+    <div class="modal-conteudo">
+      <button class="fechar" id="fechar-carta" aria-label="Fechar carta">×</button>
+      <h2 id="titulo-carta">Carta de candidatura</h2>
+       <div class="carta-texto">
+        <p>Caros membros da comissão de seleção Erasmus,</p>
+        <p>
+          O meu nome é Gonçalo e frequento o 2.º ano do curso de Informática de Sistemas.
+          Se há algo que me define, é a combinação entre lógica e criatividade, alimentada
+          por uma curiosidade prática. É isso que quero levar para esta oportunidade Erasmus.
+        </p>
+        <p>
+          Muitos candidatos terão um passaporte cheio de carimbos. O meu está em branco:
+          nunca saí de Portugal. Em vez de ver isto como uma falta, vejo uma vantagem:
+          chego sem ideias feitas, com vontade genuína de descobrir tudo pela primeira vez
+          e de fazer as perguntas que mais ninguém faz.
+        </p>
+        <p>
+          Na área do curso, o que mais me move é perceber como a tecnologia funciona por
+          dentro, desde cada "clique" até cada circuito. Mexer em eletrónica e hardware é
+          um hobby que me acompanha há muito tempo e que me levou a escolher este caminho.
+          No Erasmus, quero ver como estes sistemas são ensinados e aplicados noutro país,
+          comparar métodos de trabalho e trazer ideias novas para os meus projetos e para a
+          minha escola.
+        </p>
+        <p>
+          Fora das aulas, os filmes e a música são a minha forma de explorar culturas. Vejo
+          filmes de todos os géneros e cada um ensina-me algo sobre a língua, os costumes e
+          a história de um lugar. No país de acolhimento, quero descobrir a cena musical
+          local, participar na vida estudantil e integrar-me de verdade, com respeito pela
+          cultura que me receber.
+        </p>
+        <p>
+          Sou uma pessoa que aprende depressa, se adapta bem e se envolve com entusiasmo em
+          tudo o que faz. Se me escolherem, prometo ser um aluno ativo nas aulas e nas
+          atividades, representar bem Portugal e regressar com experiência, novas ideias e
+          vontade de as partilhar.
+        </p>
+        <p>
+          Para mim, o Erasmus é o início da minha cidadania europeia. Com a determinação de
+          um verdadeiro Guerreiro, quero transformar a minha história de "nunca viajei" numa
+          história de que me orgulhe.
+        </p>
+        <p>Com os melhores cumprimentos,</p>
+        <p><strong>Gonçalo</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

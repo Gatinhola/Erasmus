@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etapa 1 — O primeiro movimento</title>
+  <link rel="stylesheet" href="../css/estilo.css" />
+</head>
+<body class="pagina-etapa">
+  <main class="passaporte">
+    <header class="cabecalho-etapa">
+      <div>
+        <span class="etapa-num">Etapa 1 de 9</span>
+        <h1>O primeiro movimento</h1>
+      </div>
+      <span aria-hidden="true">✈</span>
+    </header>
+
+    <section class="conteudo">
+      <p class="historia">
+        O antigo estudante deixou uma mensagem cifrada no primeiro documento do passaporte.
+        Diz que a curiosidade é a chave que abre todas as fronteiras, mas que só quem souber
+        recuar encontrará a primeira letra.
+      </p>
+
+      <div class="documento">
+        <h2>DOCUMENTO 001 — MENSAGEM CIFRADA</h2>
+        <p class="cifra">D FXULRVLGDGH H R PHX SDVVDSRUWH</p>
+        <p class="enigma">
+          A mensagem foi cifrada com um movimento no alfabeto. Para descobrires quantas
+          posições recuar, conta as estrelas da bandeira europeia, divide esse número por
+          quatro e anda para trás no alfabeto esse número de vezes, em cada letra.
+        </p>
+        <p class="enigma">
+          Descobre a frase e a palavra-chave que abre o próximo ficheiro.
+        </p>
+      </div>
+
+      <form id="form-resposta" class="resposta-form" autocomplete="off">
+        <label for="resposta">Palavra-chave (a última palavra da frase)</label>
+        <input id="resposta" name="resposta" type="text" required />
+        <div class="acoes">
+          <button class="botao primario" type="submit">Submeter</button>
+          <button class="botao pequeno" type="button" data-pista="pista1">Pista 1</button>
+          <button class="botao pequeno" type="button" data-pista="pista2">Pista 2</button>
+          <button class="botao pequeno" type="button" data-pista="pista3">Pista 3</button>
+        </div>
+      </form>
+
+      <div id="pista1" class="pista" hidden>
+        A bandeira europeia tem doze estrelas. Doze dividido por quatro dá três.
+      </div>
+      <div id="pista2" class="pista" hidden>
+        Cada letra foi substituída por outra que está três posições à frente. Para decifrar,
+        faz o movimento contrário: D passa a A, F passa a C.
+      </div>
+      <div id="pista3" class="pista" hidden>
+        A frase começa por «A curiosidade…» e termina com uma palavra associada a viajar.
+      </div>
+
+      <p id="mensagem" class="mensagem" aria-live="polite"></p>
+
+      <div id="acoes-pos-resposta" hidden>
+        <a class="botao primario" href="etapa2.html">Avançar para a Etapa 2</a>
+      </div>
+
+      <div class="navegacao">
+        <a class="botao secundario" href="../index.html">Voltar ao início</a>
+      </div>
+
+      <p class="voltar">Letras recolhidas:</p>
+      <div id="letras-recolhidas" class="letras-recolhidas"></div>
+    </section>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      iniciarEtapa({
+        numero: 1,
+        letra: "R",
+        respostasAceites: ["PASSAPORTE"],
+        proximaUrl: "etapa2.html"
+      });
+    });
+  </script>
+</body>
+</html>
