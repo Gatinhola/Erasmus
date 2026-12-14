@@ -72,6 +72,7 @@ function resultado(){
  const p=perfis[pontos.indexOf(Math.max(...pontos))];
  html(`<div class="wrap" style="background:${p[3]}">O teu 2026 em modo professor<br><span>${p[0]}</span><b>${p[1]}</b>${p[2]}<p>A tua banda sonora: ${p[4]}</p></div>`);
  botao("Abrir a minha recompensa","primario",carta);
+ botao("Voltar ao menu inicial","secundario",menu);
  festa(p[0]);
 }
 function festa(icone){
@@ -82,6 +83,7 @@ function festa(icone){
   document.body.appendChild(c);setTimeout(()=>c.remove(),4600);
  }
 }
+function menu(){location.href="index.html"}
 function carta(){
  html(`<h2>A minha candidatura</h2>
  <p>Caros membros da comissão de seleção Erasmus,</p>
@@ -92,6 +94,7 @@ function carta(){
  <p>Sou uma pessoa que aprende depressa, se adapta bem e se envolve com entusiasmo em tudo o que faz. Se me escolherem, prometo ser um aluno ativo nas aulas e nas atividades, representar bem Portugal e regressar com experiência, novas ideias e vontade de as partilhar.</p>
  <p>Para mim, o Erasmus é o início da minha cidadania europeia. Com a determinação de um verdadeiro Guerreiro, quero transformar a minha história de "nunca viajei" numa história de que me orgulhe.</p>
  <p>Com os melhores cumprimentos,<br><strong>Gonçalo</strong></p>`);
+ botao("Voltar ao menu inicial","secundario",menu);
  scrollTo(0,0);
 }
 html("<p>Sem cifras nem pressas. Responde ao que te apetecer e, no fim, recebes o teu perfil de professor e a minha candidatura.</p><small>Esta página conta visitas de forma anónima.</small>");
