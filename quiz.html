@@ -24,6 +24,10 @@
  @keyframes flutua{50%{transform:translateY(-8px) rotate(5deg)}}
  @keyframes revela{from{opacity:0;transform:scale(.6) rotate(-4deg)}70%{transform:scale(1.04)}to{opacity:1;transform:none}}
  @keyframes cai{to{transform:translateY(110vh) rotate(360deg)}}
+ .conteudo>.botao.escolhida{animation:escolhe .7s ease both;background:var(--dourado-claro);border-color:var(--dourado)}
+ .conteudo>.botao.outra{animation:some .5s ease both}
+ @keyframes escolhe{30%{transform:scale(.95)}60%{transform:scale(1.07)}to{transform:scale(1)}}
+ @keyframes some{from{opacity:1}to{opacity:.15;transform:scale(.95)}}
  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
 </style>
 </head>
@@ -50,13 +54,19 @@ const ecra=document.getElementById("ecra");
 let n=0,pontos=[0,0,0,0];
 function botao(texto,classe,accao){
  const b=document.createElement("button");
- b.className="botao "+classe;b.textContent=texto;b.onclick=accao;ecra.appendChild(b);
+ b.className="botao "+classe;b.textContent=texto;b.onclick=()=>accao(b);ecra.appendChild(b);
 }
 function html(h){ecra.innerHTML=h}
 function pergunta(){
  if(n===perguntas.length)return resultado();
  html(`<small>${n+1} de ${perguntas.length}</small><h2>${perguntas[n][0]}</h2>`);
- perguntas[n][1].forEach((t,i)=>botao(t,"secundario",()=>{pontos[i]++;n++;pergunta()}));
+ perguntas[n][1].forEach((t,i)=>botao(t,"secundario",b=>escolher(b,i)));
+}
+function escolher(escolhida,i){
+ const todas=ecra.querySelectorAll("button");
+ todas.forEach(b=>{b.disabled=true;b.classList.add(b===escolhida?"escolhida":"outra")});
+ escolhida.textContent="✓ "+escolhida.textContent;
+ setTimeout(()=>{pontos[i]++;n++;pergunta()},800);
 }
 function resultado(){
  const p=perfis[pontos.indexOf(Math.max(...pontos))];
