@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A pausa do professor</title>
+<link rel="stylesheet" href="css/estilo.css">
+<style>
+ .conteudo{display:flex;flex-direction:column;gap:12px;line-height:1.55}
+ .botao{font-family:inherit}
+ .wrap{border-radius:14px;padding:28px 18px;color:#fff;text-align:center}
+ .wrap b{display:block;font-size:1.9rem;margin:8px 0}
+ .wrap span{font-size:3.5rem}
+</style>
+</head>
+<body>
+<main class="passaporte">
+ <header class="capa"><h1>A pausa do professor</h1><p class="subtitulo">5 perguntas, sem respostas erradas</p></header>
+ <section class="conteudo" id="ecra" aria-live="polite"></section>
+</main>
+<script>
+const perguntas=[
+ ["Toca para o intervalo. O que fazes?",["Um café com calma","Ainda respondo a um aluno","Penso na próxima atividade","Organizo os papéis"]],
+ ["O projetor deixou de funcionar.",["Sorrio e improviso","Peço ajuda à turma","Transformo isso numa experiência","Já tinha um plano B"]],
+ ["Escolhe um som para relaxar.",["Chuva na janela","Conversas num café","Música nova","Silêncio total"]],
+ ["Um aluno faz uma pergunta inesperada.",["“Boa pergunta, vamos pensar.”","“Alguém tem uma ideia?”","“Vamos testar!”","“Vou confirmar e digo-te.”"]],
+ ["Uma viagem ideal é...",["Sem pressas","Cheia de pessoas novas","Sem roteiro","Bem planeada"]]
+];
+const perfis=[
+ ["☕","O Porto Seguro","A tua calma faz a sala respirar.","#2f6f6a","Chuva e guitarra"],
+ ["🤝","O Construtor de Pontes","Contigo, ninguém aprende sozinho.","#8a3b5c","Um café cheio de conversa"],
+ ["💡","O Explorador","Cada aula pode ser uma descoberta.","#4b3f99","Uma música que ainda não ouviste"],
+ ["🧭","O Navegador","Sabes sempre o caminho, mesmo com nevoeiro.","#1f4e79","Silêncio de biblioteca"]
+];
+const ecra=document.getElementById("ecra");
+let n=0,pontos=[0,0,0,0];
+function botao(texto,classe,accao){
+ const b=document.createElement("button");
+ b.className="botao "+classe;b.textContent=texto;b.onclick=accao;ecra.appendChild(b);
+}
+function html(h){ecra.innerHTML=h}
+function pergunta(){
+ if(n===perguntas.length)return resultado();
+ html(`<small>${n+1} de ${perguntas.length}</small><h2>${perguntas[n][0]}</h2>`);
+ perguntas[n][1].forEach((t,i)=>botao(t,"secundario",()=>{pontos[i]++;n++;pergunta()}));
+}
+function resultado(){
+ const p=perfis[pontos.indexOf(Math.max(...pontos))];
+ html(`<div class="wrap" style="background:${p[3]}">O teu 2026 em modo professor<br><span>${p[0]}</span><b>${p[1]}</b>${p[2]}<p>A tua banda sonora: ${p[4]}</p></div>`);
+ botao("Abrir a minha recompensa","primario",carta);
+}
+function carta(){
+ html(`<h2>A minha candidatura</h2>
+ <p>Caros membros da comissão de seleção Erasmus,</p>
+ <p>O meu nome é Gonçalo e frequento o 2.º ano do curso de Informática de Sistemas. Se há algo que me define, é a combinação entre lógica e criatividade, alimentada por uma curiosidade prática. É isso que quero levar para esta oportunidade Erasmus.</p>
+ <p>Muitos candidatos terão um passaporte cheio de carimbos. O meu está em branco: nunca saí de Portugal. Em vez de ver isto como uma falta, vejo uma vantagem: chego sem ideias feitas, com vontade genuína de descobrir tudo pela primeira vez e de fazer as perguntas que mais ninguém faz.</p>
+ <p>Na área do curso, o que mais me move é perceber como a tecnologia funciona por dentro, desde cada "clique" até cada circuito. Mexer em eletrónica e hardware é um hobby que me acompanha há muito tempo e que me levou a escolher este caminho. No Erasmus, quero ver como estes sistemas são ensinados e aplicados noutro país, comparar métodos de trabalho e trazer ideias novas para os meus projetos e para a minha escola.</p>
+ <p>Fora das aulas, os filmes e a música são a minha forma de explorar culturas. Vejo filmes de todos os géneros e cada um ensina-me algo sobre a língua, os costumes e a história de um lugar. No país de acolhimento, quero descobrir a cena musical local, participar na vida estudantil e integrar-me de verdade, com respeito pela cultura que me receber.</p>
+ <p>Sou uma pessoa que aprende depressa, se adapta bem e se envolve com entusiasmo em tudo o que faz. Se me escolherem, prometo ser um aluno ativo nas aulas e nas atividades, representar bem Portugal e regressar com experiência, novas ideias e vontade de as partilhar.</p>
+ <p>Para mim, o Erasmus é o início da minha cidadania europeia. Com a determinação de um verdadeiro Guerreiro, quero transformar a minha história de "nunca viajei" numa história de que me orgulhe.</p>
+ <p>Com os melhores cumprimentos,<br><strong>Gonçalo</strong></p>`);
+ scrollTo(0,0);
+}
+html("<p>Sem cifras nem pressas. Responde ao que te apetecer e, no fim, recebes o teu perfil de professor e a minha candidatura.</p><small>Esta página conta visitas de forma anónima.</small>");
+botao("Começar","primario",pergunta);
+</script>
+<!-- Contador GoatCounter -->
+<script data-goatcounter="https://gatinhola.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

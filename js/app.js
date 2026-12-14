@@ -80,6 +80,10 @@ function respostaCerta(respostaUtilizador, respostasAceites) {
 }
 
 function iniciarPaginaInicial() {
+  const botoes = document.querySelector(".botoes");
+  if (botoes) botoes.insertAdjacentHTML("beforeend",
+    '<a class="botao secundario" href="quiz.html">Prefiro o quiz relaxado</a>');
+
   const btnCarta = document.getElementById("btn-carta");
   const modal = document.getElementById("modal-carta");
   const fechar = document.getElementById("fechar-carta");
@@ -151,6 +155,15 @@ function iniciarEtapa(config) {
 
   configurarPistas(document);
 
+  let erros = 0;
+  const saida = document.createElement("a");
+  saida.className = "botao secundario";
+  saida.style.display = "block";
+  saida.style.marginTop = "12px";
+  saida.href = "../quiz.html";
+  saida.textContent = "Desistir e fazer o quiz relaxado";
+  if (msg) msg.insertAdjacentElement("afterend", saida);
+
   function renderLetras() {
     if (!letrasContainer) return;
     const p = lerProgresso();
@@ -202,8 +215,14 @@ function iniciarEtapa(config) {
         const btnSubmeter = form.querySelector("button[type=submit]");
         if (btnSubmeter) btnSubmeter.disabled = true;
       } else {
+        erros++;
         msg.textContent = "Ainda não. Tenta outra vez ou usa uma pista.";
         msg.className = "mensagem erro";
+        if (erros >= 3) {
+          msg.textContent = "Já são 3 tentativas. Queres mudar para algo mais calmo?";
+          saida.className = "botao primario";
+          saida.textContent = "Mudar para o quiz relaxado";
+        }
       }
     });
   }
