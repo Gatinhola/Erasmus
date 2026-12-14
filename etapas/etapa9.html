@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etapa 9 — A última transmissão</title>
+  <link rel="stylesheet" href="../css/estilo.css" />
+</head>
+<body class="pagina-etapa">
+  <main class="passaporte">
+    <header class="cabecalho-etapa">
+      <div>
+        <span class="etapa-num">Etapa 9 de 9</span>
+        <h1>A última transmissão</h1>
+      </div>
+      <span aria-hidden="true">✈</span>
+    </header>
+
+    <section class="conteudo">
+      <p class="historia">
+        O último documento está incompleto e contém uma transmissão que o antigo estudante
+        deixou para quem conseguisse chegar ao fim da viagem. A mensagem é simples, mas só
+        poderá ser compreendida por quem reunir todas as letras conquistadas ao longo do
+        percurso.
+      </p>
+
+      <div class="documento">
+        <h2>DOCUMENTO 009 — TRANSMISSÃO FINAL</h2>
+        <p class="cifra">.-.</p>
+        <p class="enigma">
+          A transmissão está em código Morse. Descodifica a letra recebida.
+        </p>
+        <p class="enigma">
+          Agora reúne as nove letras que recolheste ao longo do percurso e reorganiza-as
+          para formar uma palavra que descreve alguém que enfrenta desafios e não desiste.
+        </p>
+      </div>
+
+      <form id="form-resposta" class="resposta-form" autocomplete="off">
+        <label for="resposta">Qual é a palavra final (9 letras)?</label>
+        <input id="resposta" name="resposta" type="text" required />
+        <div class="acoes">
+          <button class="botao primario" type="submit">Submeter</button>
+          <button class="botao pequeno" type="button" data-pista="pista1">Pista 1</button>
+          <button class="botao pequeno" type="button" data-pista="pista2">Pista 2</button>
+          <button class="botao pequeno" type="button" data-pista="pista3">Pista 3</button>
+        </div>
+      </form>
+
+      <div id="pista1" class="pista" hidden>
+        O código Morse usa pontos e traços para representar letras.
+      </div>
+      <div id="pista2" class="pista" hidden>
+        A sequência <code>.-.</code> corresponde a uma letra do alfabeto.
+      </div>
+      <div id="pista3" class="pista" hidden>
+        A palavra final tem nove letras e descreve alguém corajoso, persistente e capaz
+        de superar dificuldades.
+      </div>
+
+      <p id="mensagem" class="mensagem" aria-live="polite"></p>
+
+      <div id="acoes-pos-resposta" hidden>
+        <div class="documento" style="background:#eaf7ea; border-color:#7ab87a;">
+          <h2 style="color:#1f7a3a;">Passaporte desbloqueado 🎉</h2>
+          <p class="enigma">
+            Parabéns! Completaste o Passaporte em Branco. O teu passaporte estava vazio,
+            mas nunca esteve em branco: cada desafio revelou uma competência, cada pista
+            mostrou uma possibilidade e cada letra aproximou-te de uma nova viagem.
+          </p>
+          <p class="enigma">
+            A Europa não exige que já tenhas viajado para a descobrires: exige apenas que
+            estejas disposto a partir.
+          </p>
+        </div>
+
+        <a class="botao primario" href="../index.html#carta">Ler a carta completa</a>
+      </div>
+
+      <div class="navegacao">
+        <a class="botao secundario" href="etapa8.html">Etapa anterior</a>
+        <a class="botao secundario" href="../index.html">Início</a>
+      </div>
+
+      <p class="voltar">Letras recolhidas:</p>
+      <div id="letras-recolhidas" class="letras-recolhidas"></div>
+    </section>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      iniciarEtapa({
+        numero: 9,
+        letra: "R",
+        respostasAceites: ["GUERREIRO"],
+        proximaUrl: "../index.html"
+      });
+    });
+  </script>
+</body>
+</html>

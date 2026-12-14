@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etapa 4 — A origem da viagem</title>
+  <link rel="stylesheet" href="../css/estilo.css" />
+</head>
+<body class="pagina-etapa">
+  <main class="passaporte">
+    <header class="cabecalho-etapa">
+      <div>
+        <span class="etapa-num">Etapa 4 de 9</span>
+        <h1>A origem da viagem</h1>
+      </div>
+      <span aria-hidden="true">✈</span>
+    </header>
+
+    <section class="conteudo">
+      <p class="historia">
+        O passaporte guarda um registo de uma viagem que começou muito antes de o seu
+        proprietário nascer. Para encontrar a próxima letra, é necessário descobrir quando
+        surgiu o programa que tornou possível estudar noutro país europeu.
+      </p>
+
+      <div class="documento">
+        <h2>DOCUMENTO 004 — O ANO DA PARTIDA</h2>
+        <p class="enigma">
+          Consulta o site oficial Erasmus+ da União Europeia e encontra o ano em que o
+          programa foi originalmente criado.
+        </p>
+        <p class="enigma">
+          Regista o ano. Depois, transforma o último algarismo numa letra, usando
+          A=1, B=2, C=3…
+        </p>
+        <p class="enigma">
+          Site oficial: <a href="https://erasmus-plus.ec.europa.eu" target="_blank" rel="noopener">erasmus-plus.ec.europa.eu</a>
+        </p>
+      </div>
+
+      <form id="form-resposta" class="resposta-form" autocomplete="off">
+        <label for="resposta">Em que ano começou o Erasmus?</label>
+        <input id="resposta" name="resposta" type="text" inputmode="numeric" required />
+        <div class="acoes">
+          <button class="botao primario" type="submit">Submeter</button>
+          <button class="botao pequeno" type="button" data-pista="pista1">Pista 1</button>
+          <button class="botao pequeno" type="button" data-pista="pista2">Pista 2</button>
+          <button class="botao pequeno" type="button" data-pista="pista3">Pista 3</button>
+        </div>
+      </form>
+
+      <div id="pista1" class="pista" hidden>
+        A resposta está no site oficial da União Europeia, não num blogue.
+      </div>
+      <div id="pista2" class="pista" hidden>
+        Procura a página «History, funding and future» do Erasmus+.
+      </div>
+      <div id="pista3" class="pista" hidden>
+        O programa começou em 1987. O último algarismo é 7.
+      </div>
+
+      <p id="mensagem" class="mensagem" aria-live="polite"></p>
+
+      <div id="acoes-pos-resposta" hidden>
+        <a class="botao primario" href="etapa5.html">Avançar para a Etapa 5</a>
+      </div>
+
+      <div class="navegacao">
+        <a class="botao secundario" href="etapa3.html">Etapa anterior</a>
+        <a class="botao secundario" href="../index.html">Início</a>
+      </div>
+
+      <p class="voltar">Letras recolhidas:</p>
+      <div id="letras-recolhidas" class="letras-recolhidas"></div>
+    </section>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      iniciarEtapa({
+        numero: 4,
+        letra: "G",
+        respostasAceites: ["1987"],
+        proximaUrl: "etapa5.html"
+      });
+    });
+  </script>
+</body>
+</html>
